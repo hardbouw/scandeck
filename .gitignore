@@ -1,0 +1,27 @@
+# macOS
+.DS_Store
+
+# Android / Gradle
+.gradle/
+android/build/
+android/app/build/
+android/local.properties
+android/.kotlin/
+*.apk
+*.aab
+
+# Signing — never commit keys
+keystore.properties
+*.jks
+*.keystore
+*.jks.base64
+
+# Test output (filter before/after samples)
+android/app/filter-samples/
+
+# Editors
+.vscode/
+.idea/
+
+# Published builds: the only APKs that are committed
+!releases/android/*.apk
