@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="background">#0F1316</color>
+    <color name="accent">#63D8E8</color>
+    <color name="icon_background">#0E3A42</color>
+
+    <!-- Dark in every system theme, like the shared About section. -->
+    <style name="Theme.ScanDeck" parent="Theme.AppCompat.NoActionBar">
+        <item name="android:windowBackground">@color/background</item>
+        <item name="colorAccent">@color/accent</item>
+    </style>
+</resources>

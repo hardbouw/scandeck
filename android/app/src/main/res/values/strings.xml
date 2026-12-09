@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name" translatable="false">ScanDeck</string>
+
+    <string name="scan">Scan</string>
+    <string name="style_document">Document</string>
+    <string name="style_receipt">Receipt</string>
+    <string name="search_by_name">Search by name</string>
+    <string name="empty_help">Tap Scan to photograph a page or a receipt.</string>
+    <string name="no_matches">No scan has that name.</string>
+    <string name="column_name">Name</string>
+    <string name="column_pages">Pages</string>
+    <string name="column_style">Style</string>
+    <string name="draft">Draft</string>
+    <string name="settings">Settings</string>
+    <string name="close">Close</string>
+    <string name="cancel">Cancel</string>
+
+    <plurals name="review_title">
+        <item quantity="one">Scan: %d page</item>
+        <item quantity="other">Scan: %d pages</item>
+    </plurals>
+    <plurals name="page_count">
+        <item quantity="one">%d page</item>
+        <item quantity="other">%d pages</item>
+    </plurals>
+    <string name="previous_page">Previous page</string>
+    <string name="next_page">Next page</string>
+    <string name="page_of">%1$d / %2$d</string>
+    <string name="page_number">Page %1$d</string>
+    <string name="before">Before</string>
+    <string name="after">After</string>
+    <string name="name">Name</string>
+    <string name="save">Save</string>
+    <string name="share">Share</string>
+    <string name="discard">Discard</string>
+    <string name="discard_question">Discard this scan?</string>
+    <string name="keep">Keep</string>
+    <string name="share_pdf">Share PDF</string>
+    <string name="share_images">Share images</string>
+    <string name="cleaning">Cleaning page %1$d of %2$d</string>
+    <string name="saving">Saving…</string>
+    <string name="importing">Keeping the scan…</string>
+    <string name="imported_note">This picture was shared from another app: its edges were not detected or straightened.</string>
+
+    <string name="save_again">Save to phone again</string>
+    <string name="rename">Rename</string>
+    <string name="delete">Delete</string>
+    <string name="delete_question">Delete “%1$s”?</string>
+    <string name="delete_explanation">This removes the scan from ScanDeck. Copies already saved to Documents and Pictures stay on the phone.</string>
+
+    <plurals name="saved_pages_and_pdf">
+        <item quantity="one">Saved %d page to Pictures/ScanDeck and the PDF to Documents/ScanDeck.</item>
+        <item quantity="other">Saved %d pages to Pictures/ScanDeck and the PDF to Documents/ScanDeck.</item>
+    </plurals>
+    <plurals name="saved_pages">
+        <item quantity="one">Saved %d page to Pictures/ScanDeck.</item>
+        <item quantity="other">Saved %d pages to Pictures/ScanDeck.</item>
+    </plurals>
+    <string name="saved_pdf">Saved the PDF to Documents/ScanDeck.</string>
+    <plurals name="pages_failed">
+        <item quantity="one">%d page could not be saved.</item>
+        <item quantity="other">%d pages could not be saved.</item>
+    </plurals>
+    <string name="pdf_failed">The PDF could not be saved.</string>
+    <string name="still_in_library">The scan is still in ScanDeck.</string>
+    <string name="save_failed">Could not save to the phone. The scan is still in ScanDeck.</string>
+    <string name="share_failed">Could not share the scan.</string>
+    <string name="delete_failed">Could not delete the scan.</string>
+    <string name="clean_failed">Could not clean this scan. It is kept as a document.</string>
+    <string name="copy_failed">Could not keep the scanned pages.</string>
+    <string name="copy_partial">Only %1$d of %2$d pages could be kept.</string>
+
+    <string name="scanner_installing">Scanner is installing, try again shortly</string>
+    <string name="scanner_ready">The scanner is ready. Tap Scan.</string>
+    <string name="scanner_failed">The scanner could not start.</string>
+    <string name="scanner_failed_code">The scanner could not start (error %1$d).</string>
+
+    <string name="default_style">Default style</string>
+    <string name="save_puts">Save puts on the phone</string>
+    <string name="save_both">PDF + JPEG</string>
+    <string name="save_pdf_only">PDF only</string>
+    <string name="save_jpeg_only">JPEG only</string>
+    <string name="language">Language</string>
+    <string name="language_system">System</string>
+    <string name="language_english" translatable="false">English</string>
+    <string name="language_afrikaans" translatable="false">Afrikaans</string>
+    <string name="about">About</string>
+</resources>

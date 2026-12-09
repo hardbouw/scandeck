@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="scan">Skandeer</string>
+    <string name="style_document">Dokument</string>
+    <string name="style_receipt">Strokie</string>
+    <string name="search_by_name">Soek volgens naam</string>
+    <string name="empty_help">Tik Skandeer om ’n bladsy of ’n strokie af te neem.</string>
+    <string name="no_matches">Geen skandering het daardie naam nie.</string>
+    <string name="column_name">Naam</string>
+    <string name="column_pages">Bladsye</string>
+    <string name="column_style">Styl</string>
+    <string name="draft">Konsep</string>
+    <string name="settings">Instellings</string>
+    <string name="close">Maak toe</string>
+    <string name="cancel">Kanselleer</string>
+
+    <plurals name="review_title">
+        <item quantity="one">Skandering: %d bladsy</item>
+        <item quantity="other">Skandering: %d bladsye</item>
+    </plurals>
+    <plurals name="page_count">
+        <item quantity="one">%d bladsy</item>
+        <item quantity="other">%d bladsye</item>
+    </plurals>
+    <string name="previous_page">Vorige bladsy</string>
+    <string name="next_page">Volgende bladsy</string>
+    <string name="page_of">%1$d / %2$d</string>
+    <string name="page_number">Bladsy %1$d</string>
+    <string name="before">Voor</string>
+    <string name="after">Na</string>
+    <string name="name">Naam</string>
+    <string name="save">Stoor</string>
+    <string name="share">Deel</string>
+    <string name="discard">Gooi weg</string>
+    <string name="discard_question">Gooi hierdie skandering weg?</string>
+    <string name="keep">Behou</string>
+    <string name="share_pdf">Deel PDF</string>
+    <string name="share_images">Deel prente</string>
+    <string name="cleaning">Maak bladsy %1$d van %2$d skoon</string>
+    <string name="saving">Stoor tans…</string>
+    <string name="importing">Hou die skandering…</string>
+    <string name="imported_note">Hierdie prent is uit ’n ander program gedeel: die rande is nie opgespoor of reguit gemaak nie.</string>
+
+    <string name="save_again">Stoor weer op foon</string>
+    <string name="rename">Hernoem</string>
+    <string name="delete">Skrap</string>
+    <string name="delete_question">Skrap “%1$s”?</string>
+    <string name="delete_explanation">Dit verwyder die skandering uit ScanDeck. Kopieë wat reeds in Documents en Pictures gestoor is, bly op die foon.</string>
+
+    <plurals name="saved_pages_and_pdf">
+        <item quantity="one">%d bladsy in Pictures/ScanDeck gestoor en die PDF in Documents/ScanDeck.</item>
+        <item quantity="other">%d bladsye in Pictures/ScanDeck gestoor en die PDF in Documents/ScanDeck.</item>
+    </plurals>
+    <plurals name="saved_pages">
+        <item quantity="one">%d bladsy in Pictures/ScanDeck gestoor.</item>
+        <item quantity="other">%d bladsye in Pictures/ScanDeck gestoor.</item>
+    </plurals>
+    <string name="saved_pdf">Die PDF is in Documents/ScanDeck gestoor.</string>
+    <plurals name="pages_failed">
+        <item quantity="one">%d bladsy kon nie gestoor word nie.</item>
+        <item quantity="other">%d bladsye kon nie gestoor word nie.</item>
+    </plurals>
+    <string name="pdf_failed">Die PDF kon nie gestoor word nie.</string>
+    <string name="still_in_library">Die skandering is nog in ScanDeck.</string>
+    <string name="save_failed">Kon nie op die foon stoor nie. Die skandering is nog in ScanDeck.</string>
+    <string name="share_failed">Kon nie die skandering deel nie.</string>
+    <string name="delete_failed">Kon nie die skandering skrap nie.</string>
+    <string name="clean_failed">Kon nie hierdie skandering skoonmaak nie. Dit word as ’n dokument gehou.</string>
+    <string name="copy_failed">Kon nie die geskandeerde bladsye hou nie.</string>
+    <string name="copy_partial">Net %1$d van %2$d bladsye kon gehou word.</string>
+
+    <string name="scanner_installing">Die skandeerder word geïnstalleer, probeer netnou weer</string>
+    <string name="scanner_ready">Die skandeerder is gereed. Tik Skandeer.</string>
+    <string name="scanner_failed">Die skandeerder kon nie begin nie.</string>
+    <string name="scanner_failed_code">Die skandeerder kon nie begin nie (fout %1$d).</string>
+
+    <string name="default_style">Verstekstyl</string>
+    <string name="save_puts">Stoor plaas op die foon</string>
+    <string name="save_both">PDF + JPEG</string>
+    <string name="save_pdf_only">Net PDF</string>
+    <string name="save_jpeg_only">Net JPEG</string>
+    <string name="language">Taal</string>
+    <string name="language_system">Stelsel</string>
+    <string name="about">Oor</string>
+</resources>
