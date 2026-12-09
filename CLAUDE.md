@@ -34,6 +34,13 @@ cd android && ANDROID_SERIAL=emulator-5554 ./gradlew connectedDebugAndroidTest
 ```
 `versionCode` is the commit count (`SCANDECK_VERSION_CODE` overrides it).
 
+## Gotchas
+- R8 strips the constructors of ML Kit's component registrars, so the release build crashes on Scan
+  without `android/app/proguard-rules.pro`. Always test the signed release APK, not only debug.
+- `about/AboutScreen.kt` is the shared About layout. Edits beyond config, changelog, libraries and
+  palette: the Google (non-Apache) libraries list and BSD notice in Licences, and scrolling in the
+  Donate and app popups (they were cut off on a small phone in landscape).
+
 ## Release checklist (from the About export, section 7)
 - [ ] `versionCode` and `versionName` bumped.
 - [ ] New `Release` at the top of the changelog (`about/AboutScreen.kt`), with the credit line

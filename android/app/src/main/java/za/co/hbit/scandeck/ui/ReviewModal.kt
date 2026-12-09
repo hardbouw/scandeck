@@ -16,6 +16,7 @@ import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.FilterChip
@@ -177,9 +178,11 @@ fun ReviewModal(scan: Scan, viewModel: MainViewModel) {
                                     )
                                 }
                             }
-                            TextButton(onClick = { askDiscard = true }, enabled = !saving) {
-                                Text(stringResource(R.string.discard), color = MaterialTheme.colorScheme.error, maxLines = 1)
-                            }
+                            TextButton(
+                                onClick = { askDiscard = true },
+                                enabled = !saving,
+                                colors = ButtonDefaults.textButtonColors(contentColor = MaterialTheme.colorScheme.error),
+                            ) { Text(stringResource(R.string.discard), maxLines = 1) }
                         }
                     }
                 },

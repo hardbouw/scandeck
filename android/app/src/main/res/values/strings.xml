@@ -46,7 +46,7 @@
     <string name="save_again">Save to phone again</string>
     <string name="rename">Rename</string>
     <string name="delete">Delete</string>
-    <string name="delete_question">Delete “%1$s”?</string>
+    <string name="delete_question">Delete this scan?</string>
     <string name="delete_explanation">This removes the scan from ScanDeck. Copies already saved to Documents and Pictures stay on the phone.</string>
 
     <plurals name="saved_pages_and_pdf">

@@ -53,9 +53,11 @@ import za.co.hbit.scandeck.library.Scan
 import za.co.hbit.scandeck.library.ScanFiles
 import za.co.hbit.scandeck.library.ScanStatus
 
-private val THUMB_WIDTH = 44.dp
-private val PAGES_WIDTH = 52.dp
-private val STYLE_WIDTH = 74.dp
+// Narrow, so an automatic name fits on one line of a 360 dp phone.
+private val THUMB_WIDTH = 36.dp
+private val PAGES_WIDTH = 56.dp
+private val STYLE_WIDTH = 62.dp
+private val THUMB_GAP = 8.dp
 
 /** The main screen: every scan, newest first, and the Scan button. */
 @Composable
@@ -165,7 +167,7 @@ private fun TableHeader() {
     val style = MaterialTheme.typography.labelMedium
     val color = MaterialTheme.colorScheme.onSurfaceVariant
     Row(Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 8.dp)) {
-        Spacer(Modifier.width(THUMB_WIDTH + 10.dp))
+        Spacer(Modifier.width(THUMB_WIDTH + THUMB_GAP))
         Text(stringResource(R.string.column_name), Modifier.weight(1f), style = style, color = color)
         Text(stringResource(R.string.column_pages), Modifier.width(PAGES_WIDTH), style = style, color = color, textAlign = TextAlign.Center, maxLines = 1, softWrap = false)
         Text(stringResource(R.string.column_style), Modifier.width(STYLE_WIDTH), style = style, color = color, maxLines = 1)
@@ -181,11 +183,11 @@ private fun TableRow(scan: Scan, files: ScanFiles, onClick: () -> Unit) {
     ) {
         val thumbnail = rememberPicture(files.thumbnail(scan.id), 120_000)
         Box(
-            Modifier.size(THUMB_WIDTH, 56.dp).clip(RoundedCornerShape(6.dp)).background(MaterialTheme.colorScheme.surfaceContainerHigh),
+            Modifier.size(THUMB_WIDTH, 48.dp).clip(RoundedCornerShape(6.dp)).background(MaterialTheme.colorScheme.surfaceContainerHigh),
         ) {
             if (thumbnail != null) Image(thumbnail, contentDescription = null, Modifier.fillMaxSize(), contentScale = ContentScale.Crop)
         }
-        Spacer(Modifier.width(10.dp))
+        Spacer(Modifier.width(THUMB_GAP))
         Column(Modifier.weight(1f)) {
             Text(scan.fileName(), style = MaterialTheme.typography.bodyMedium, maxLines = 2, overflow = TextOverflow.Ellipsis)
             Text(formatDate(scan.createdAt), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 1)

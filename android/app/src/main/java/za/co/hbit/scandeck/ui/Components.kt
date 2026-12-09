@@ -1,6 +1,7 @@
 package za.co.hbit.scandeck.ui
 
 import android.view.ViewGroup.LayoutParams.MATCH_PARENT
+import android.view.WindowManager
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -71,6 +72,12 @@ fun FullScreenModal(onDismiss: () -> Unit, content: @Composable () -> Unit) {
         SideEffect {
             window?.let {
                 it.setLayout(MATCH_PARENT, MATCH_PARENT)
+                // A dialog's window leaves the system bars to the system, which paints them black.
+                it.addFlags(WindowManager.LayoutParams.FLAG_DRAWS_SYSTEM_BAR_BACKGROUNDS)
+                @Suppress("DEPRECATION")
+                it.statusBarColor = android.graphics.Color.TRANSPARENT
+                @Suppress("DEPRECATION")
+                it.navigationBarColor = android.graphics.Color.TRANSPARENT
                 WindowCompat.getInsetsController(it, it.decorView).apply {
                     isAppearanceLightStatusBars = false
                     isAppearanceLightNavigationBars = false

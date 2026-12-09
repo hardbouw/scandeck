@@ -109,8 +109,8 @@ fun ViewModal(scan: Scan, viewModel: MainViewModel, onClose: () -> Unit) {
         }
         if (askDelete) {
             ConfirmDialog(
-                title = stringResource(R.string.delete_question, scan.fileName()),
-                text = stringResource(R.string.delete_explanation),
+                title = stringResource(R.string.delete_question),
+                text = scan.fileName() + "\n\n" + stringResource(R.string.delete_explanation),
                 confirm = stringResource(R.string.delete),
                 dismiss = stringResource(R.string.cancel),
                 onConfirm = { askDelete = false; onClose(); viewModel.delete(scan.id) },

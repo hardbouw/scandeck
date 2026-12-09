@@ -44,7 +44,7 @@
     <string name="save_again">Stoor weer op foon</string>
     <string name="rename">Hernoem</string>
     <string name="delete">Skrap</string>
-    <string name="delete_question">Skrap “%1$s”?</string>
+    <string name="delete_question">Skrap hierdie skandering?</string>
     <string name="delete_explanation">Dit verwyder die skandering uit ScanDeck. Kopieë wat reeds in Documents en Pictures gestoor is, bly op die foon.</string>
 
     <plurals name="saved_pages_and_pdf">

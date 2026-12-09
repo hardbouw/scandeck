@@ -25,3 +25,6 @@ android/app/filter-samples/
 
 # Published builds: the only APKs that are committed
 !releases/android/*.apk
+
+# Emulator screenshots for the report
+screenshots/

@@ -86,8 +86,8 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
                 installing = null
                 scannerIntents.trySend(event.intent)
             }
+            // The banner above the Scan button says it is installing.
             is ScannerEvent.Installing -> {
-                if (installing == null) message(R.string.scanner_installing)
                 installing = Installing(event.percent)
                 openingScanner = false
             }
