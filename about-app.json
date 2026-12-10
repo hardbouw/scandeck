@@ -1,0 +1,9 @@
+{
+  "name": "ScanDeck",
+  "line": "Document and receipt scanner",
+  "platforms": "Android",
+  "about": "Scans pages and receipts with the camera: finds the edges, flattens and crops the page, and cleans faded receipts to crisp black on white. Saves a PDF and pictures on your phone and shares them. No internet permission, no ads.",
+  "paid": false,
+  "order": 90,
+  "url": ""
+}

@@ -37,9 +37,12 @@ cd android && ANDROID_SERIAL=emulator-5554 ./gradlew connectedDebugAndroidTest
 ## Gotchas
 - R8 strips the constructors of ML Kit's component registrars, so the release build crashes on Scan
   without `android/app/proguard-rules.pro`. Always test the signed release APK, not only debug.
-- `about/AboutScreen.kt` is the shared About layout. Edits beyond config, changelog, libraries and
-  palette: the Google (non-Apache) libraries list and BSD notice in Licences, and scrolling in the
-  Donate and app popups (they were cut off on a small phone in landscape).
+- The About page comes from the shared AboutKit project (`../AboutKit`, its own repo), built in as the
+  `:about` module. This app only fills in `about/AppAbout.kt` (name, glyph, support line, changelog,
+  libraries) and describes itself to the other apps in `about-app.json` + `about-icon.png` at the
+  repo root. The page takes its colours from the app's MaterialTheme. To change anything else on
+  the About page (wording, contact details, layout), work in `../AboutKit` (see its CLAUDE.md);
+  never copy its code into this app.
 - Text recognition is the bundled ML Kit model (works offline, no Play services download). The
   Play-services variant crashed natively (SIGILL in TFLite) on the arm64 emulator. The bundled model
   is why `abiFilters` is arm64-v8a only; without it the APK is about 47 MB.
@@ -50,14 +53,13 @@ cd android && ANDROID_SERIAL=emulator-5554 ./gradlew connectedDebugAndroidTest
 
 ## Release checklist (from the About export, section 7)
 - [ ] `versionCode` and `versionName` bumped.
-- [ ] New `Release` at the top of the changelog (`about/AboutScreen.kt`), with the credit line
+- [ ] New `Release` at the top of the changelog (`about/AppAbout.kt`), with the credit line
       (who asked for or reported it) and plain-language bullets.
 - [ ] Libraries list still matches the release build
       (`./gradlew :app:dependencies --configuration releaseRuntimeClasspath`).
-- [ ] Other-apps list matches the other apps (new app added, descriptions current).
+- [ ] `about-app.json` still describes this app (it's shown in all the other apps).
 - [ ] APK named `<App name> <version>.apk`.
 
 ## Reference projects (read-only: copy from them, never change them)
 - `../DroidDeck`: signing and build script.
-- `../Disk Space App/About Section Export`: the shared About section and its spec.
 - `../Disk Space App/android`: Gradle, AGP, Kotlin and Compose BOM versions.

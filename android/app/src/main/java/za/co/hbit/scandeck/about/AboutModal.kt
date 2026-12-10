@@ -19,6 +19,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import za.co.hbit.scandeck.R
 import za.co.hbit.scandeck.ui.FullScreenModal
+import za.co.hbit.about.AboutScreen
 
 /** The shared About section in a full-screen modal, with a close button above it. */
 @Composable
@@ -33,7 +34,7 @@ fun AboutModal(onClose: () -> Unit) {
                 }
             }
             Box(Modifier.weight(1f).fillMaxWidth()) {
-                AboutScreen(onMessage = { Toast.makeText(context, it, Toast.LENGTH_SHORT).show() })
+                AboutScreen(AppAbout, onMessage = { Toast.makeText(context, it, Toast.LENGTH_SHORT).show() })
             }
         }
     }
