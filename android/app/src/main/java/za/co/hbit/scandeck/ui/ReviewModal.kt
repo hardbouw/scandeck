@@ -87,7 +87,9 @@ fun CleaningOverlay(cleaning: Cleaning?, onCancel: () -> Unit) {
                 horizontalAlignment = Alignment.CenterHorizontally,
                 verticalArrangement = Arrangement.spacedBy(8.dp),
             ) {
-                Text(stringResource(R.string.cleaning, cleaning.page, cleaning.total), textAlign = TextAlign.Center)
+                val text = if (cleaning.joining) stringResource(R.string.joining)
+                else stringResource(R.string.cleaning, cleaning.page, cleaning.total)
+                Text(text, textAlign = TextAlign.Center)
                 LinearProgressIndicator(Modifier.width(180.dp))
                 TextButton(onClick = onCancel) { Text(stringResource(R.string.cancel)) }
             }
@@ -124,7 +126,7 @@ fun ReviewModal(scan: Scan, viewModel: MainViewModel) {
         val repository = viewModel.repository
         val cleaning = viewModel.cleaning?.takeIf { it.id == scan.id }
         val ready = remember(scan, cleaning) { repository.isReady(scan) }
-        LaunchedEffect(scan.id, scan.style) { viewModel.ensureReady(scan) }
+        LaunchedEffect(scan.id, scan.style, scan.joined) { viewModel.ensureReady(scan) }
 
         Column(Modifier.fillMaxSize()) {
             Text(
@@ -136,16 +138,16 @@ fun ReviewModal(scan: Scan, viewModel: MainViewModel) {
             PreviewAndControls(
                 preview = { modifier ->
                     val receipt = scan.style == ScanStyle.RECEIPT
-                    val originals = List(scan.pageCount) { repository.files.original(scan.id, it) }
-                    val shown = if (receipt && ready && !before) repository.pages(scan) else originals
+                    val shown = previewPages(repository, scan, ready, before)
                     PageViewer(shown, page, { page = it }, modifier) {
                         if (receipt && ready) BeforeAfter(before) { before = it }
-                        if (receipt && !ready) CleaningOverlay(cleaning) { viewModel.cancelCleaning(scan) }
+                        if (!ready) CleaningOverlay(cleaning) { viewModel.cancelPreparing(scan) }
                     }
                 },
                 controls = { modifier ->
                     Column(modifier.padding(horizontal = 16.dp, vertical = 8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                         StyleSelector(scan.style, { viewModel.setStyle(scan, it) }, enabled = !saving)
+                        SlipOptions(scan, viewModel, enabled = !saving)
                         if (scan.imported) {
                             Text(
                                 stringResource(R.string.imported_note),

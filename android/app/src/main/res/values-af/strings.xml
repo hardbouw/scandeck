@@ -84,4 +84,67 @@
     <string name="language">Taal</string>
     <string name="language_system">Stelsel</string>
     <string name="about">Oor</string>
+    <!-- Lang strokies in dele -->
+    <string name="join_pages">Voeg saam tot een lang strokie</string>
+    <string name="join_pages_help">Vir \'n strokie te lank vir een foto: skandeer dit van bo na onder in dele, elk met die strokie se kante sigbaar en wat die vorige met omtrent \'n kwart oorvleuel.</string>
+    <string name="joining">Voeg die dele saam…</string>
+    <string name="join_seams_missed">%1$d van %2$d lasse kon nie belyn word nie, dus is daardie dele volledig onder mekaar geplaas. Skandeer weer met meer oorvleueling om hulle saam te voeg.</string>
+    <string name="join_failed">Kon nie die dele saamvoeg nie. Hulle word as aparte bladsye gehou.</string>
+
+    <!-- Strokie-argief -->
+    <string name="tab_scans">Skanderings</string>
+    <string name="tab_slips">Strokies</string>
+    <string name="tab_warranties">Waarborge</string>
+    <string name="keep_in_archive">Hou in strokie-argief</string>
+    <string name="keep_in_archive_help">Die teks word op die foon gelees, sodat jy dit volgens winkel, item of bedrag kan vind.</string>
+    <string name="search_slips">Soek strokies: winkel, item, bedrag</string>
+    <string name="archive_empty">Nog geen strokies in die argief nie. Maak \'n skandering oop en skakel Hou in strokie-argief aan.</string>
+    <string name="reading_text">Lees die teks…</string>
+    <string name="text_not_read">Die teks is nog nie gelees nie.</string>
+    <string name="read_text">Lees teks</string>
+    <string name="no_text_found">Geen teks is op hierdie strokie gevind nie.</string>
+    <string name="show_slip_text">Wys die teks</string>
+    <string name="hide_slip_text">Versteek die teks</string>
+    <string name="read_text_failed">Kon nie die teks op die strokie lees nie.</string>
+
+    <!-- Waarborge -->
+    <string name="warranties">Waarborge</string>
+    <string name="add_warranty">Voeg waarborg by</string>
+    <string name="new_warranty">Nuwe waarborg</string>
+    <string name="warranty">Waarborg</string>
+    <string name="warranty_item">Wat gekoop is</string>
+    <string name="warranty_store">Winkel</string>
+    <string name="warranty_bought">Gekoop op</string>
+    <string name="warranty_months">Waarborg (maande)</string>
+    <string name="warranty_notes">Notas (reeksnommer, eisbesonderhede)</string>
+    <string name="warranty_slip">Strokie</string>
+    <string name="warranty_ends">Eindig %1$s</string>
+    <string name="warranty_ended">Geëindig %1$s</string>
+    <plurals name="days_left">
+        <item quantity="one">%d dag oor</item>
+        <item quantity="other">%d dae oor</item>
+    </plurals>
+    <plurals name="months">
+        <item quantity="one">%d maand</item>
+        <item quantity="other">%d maande</item>
+    </plurals>
+    <plurals name="years">
+        <item quantity="one">%d jaar</item>
+        <item quantity="other">%d jaar</item>
+    </plurals>
+    <string name="change">Verander</string>
+    <string name="ok">OK</string>
+    <string name="open_slip">Maak strokie oop</string>
+    <string name="remove_slip">Verwyder strokie</string>
+    <string name="choose_slip">Kies \'n strokie</string>
+    <string name="no_slip_help">Opsioneel: koppel \'n strokie uit die argief as bewys van aankoop.</string>
+    <string name="search_warranties">Soek waarborge</string>
+    <string name="warranties_empty">Nog geen waarborge nie. Tik Voeg waarborg by, of maak \'n geskandeerde strokie oop en voeg een van daar af by.</string>
+    <string name="warranty_save_failed">Kon nie die waarborg stoor nie.</string>
+    <string name="delete_warranty_question">Skrap hierdie waarborg?</string>
+    <string name="delete_warranty_explanation">Net die waarborg word geskrap. Die strokie bly in die argief.</string>
+    <plurals name="delete_unlinks_warranties">
+        <item quantity="one">%d waarborg gebruik hierdie strokie. Dit hou sy besonderhede maar verloor die strokie.</item>
+        <item quantity="other">%d waarborge gebruik hierdie strokie. Hulle hou hul besonderhede maar verloor die strokie.</item>
+    </plurals>
 </resources>

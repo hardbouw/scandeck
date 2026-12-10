@@ -9,7 +9,7 @@ Document and receipt scanner for Android (Kotlin, Jetpack Compose). Personal app
 - The app has no INTERNET, CAMERA or storage permission. Keep it that way.
 - The scanned original is never modified, nothing is silently discarded, and the app never overwrites
   or deletes a file it did not create in that same action.
-- `clean/` and `pdf/` have no Android imports, so they run as JVM unit tests.
+- `clean/`, `pdf/`, `join/` and `library/SlipRules.kt` have no Android imports, so they run as JVM unit tests.
 - No hard-coded UI text (`values/` and `values-af/`), except inside the shared About code.
 
 ## Layout
@@ -40,6 +40,13 @@ cd android && ANDROID_SERIAL=emulator-5554 ./gradlew connectedDebugAndroidTest
 - `about/AboutScreen.kt` is the shared About layout. Edits beyond config, changelog, libraries and
   palette: the Google (non-Apache) libraries list and BSD notice in Licences, and scrolling in the
   Donate and app popups (they were cut off on a small phone in landscape).
+- Text recognition is the bundled ML Kit model (works offline, no Play services download). The
+  Play-services variant crashed natively (SIGILL in TFLite) on the arm64 emulator. The bundled model
+  is why `abiFilters` is arm64-v8a only; without it the APK is about 47 MB.
+- Slip joining only cuts where a straight (affine) placement fits the overlap; a section the scanner
+  bent differently is kept whole and the user is told. Never relax this into guessing a seam.
+  `src/test/resources/join/` holds a real scanner pair to test against.
+- Database v2 (`MIGRATION_1_2`): adding a column or table needs a new migration and a schema in `schemas/`.
 
 ## Release checklist (from the About export, section 7)
 - [ ] `versionCode` and `versionName` bumped.

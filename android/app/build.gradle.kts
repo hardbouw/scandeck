@@ -34,8 +34,11 @@ android {
         minSdk = 29
         targetSdk = 37
         versionCode = scandeckVersionCode
-        versionName = "1.0"
+        versionName = "1.1"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+        // Every phone ScanDeck goes on is 64-bit ARM. The text reader's native code is ~10 MB per
+        // ABI, so the others are left out.
+        ndk { abiFilters += listOf("arm64-v8a") }
     }
 
     androidResources {
@@ -106,6 +109,9 @@ dependencies {
     implementation("androidx.datastore:datastore-preferences:1.3.0")
     implementation("com.google.android.gms:play-services-mlkit-document-scanner:16.0.0")
     implementation("com.google.android.gms:play-services-base:18.11.1")
+    // Text on slips, read on the phone. Bundled, not Play services' download: that one crashed
+    // (SIGILL in its TensorFlow Lite) on the arm64 emulator, and this one needs no download at all.
+    implementation("com.google.mlkit:text-recognition:16.0.1")
 
     testImplementation("junit:junit:4.13.2")
     androidTestImplementation("androidx.test.ext:junit:1.3.0")

@@ -9,7 +9,9 @@ import java.util.Locale
 
 /**
  * Where a scan's files live: `<root>/<id>/orig-01.jpg …, orig.pdf, thumb.jpg` and, for the
- * receipt style, `out-01.jpg …, out.pdf` beside them. Originals are written once and never
+ * receipt style, `out-01.jpg …, out.pdf` beside them. A scan whose sections are joined also has
+ * `join-01.jpg, join.pdf` (and `jout-01.jpg, jout.pdf` for the receipt style), made from the
+ * originals. Originals are written once and never
  * changed. Page indexes here are 0-based; file names count from 1.
  */
 class ScanFiles(private val root: File) {
@@ -19,6 +21,11 @@ class ScanFiles(private val root: File) {
     fun cleaned(id: String, index: Int) = File(dir(id), pageName("out", index))
     fun cleanedPdf(id: String) = File(dir(id), "out.pdf")
     fun thumbnail(id: String) = File(dir(id), "thumb.jpg")
+    /** The sections joined into one page, and its PDF and receipt-style versions. */
+    fun joined(id: String) = File(dir(id), "join-01.jpg")
+    fun joinedPdf(id: String) = File(dir(id), "join.pdf")
+    fun joinedCleaned(id: String) = File(dir(id), "jout-01.jpg")
+    fun joinedCleanedPdf(id: String) = File(dir(id), "jout.pdf")
 
     private fun pageName(prefix: String, index: Int) = String.format(Locale.ROOT, "%s-%02d.jpg", prefix, index + 1)
 

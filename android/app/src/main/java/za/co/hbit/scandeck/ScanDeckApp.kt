@@ -9,6 +9,7 @@ import za.co.hbit.scandeck.export.Exporter
 import za.co.hbit.scandeck.library.ScanDatabase
 import za.co.hbit.scandeck.library.ScanFiles
 import za.co.hbit.scandeck.library.ScanRepository
+import za.co.hbit.scandeck.ocr.TextReader
 import za.co.hbit.scandeck.settings.SettingsStore
 
 class ScanDeckApp : Application() {
@@ -17,7 +18,7 @@ class ScanDeckApp : Application() {
     val settings by lazy { SettingsStore(this) }
     val exporter by lazy { Exporter(contentResolver) }
     val repository by lazy {
-        ScanRepository(ScanDatabase.open(this).scans(), ScanFiles(filesDir.resolve("scans")), contentResolver)
+        ScanRepository(ScanDatabase.open(this), ScanFiles(filesDir.resolve("scans")), contentResolver, TextReader(this))
     }
 
     override fun onCreate() {

@@ -694,6 +694,14 @@ private data class Release(
  */
 private val changelog = listOf(
     Release(
+        "1.1", "December 2026", "Hardus Bouwer",
+        listOf(
+            "Joins a long slip scanned in overlapping sections into one picture; sections it can't line up are kept whole",
+            "Slips archive: the text of archived slips is read on the phone, so you can search by shop, item or amount",
+            "Warranties: keep track of what you bought, when the warranty ends, and the slip that proves it",
+        ),
+    ),
+    Release(
         "1.0", "December 2026", "Hardus Bouwer",
         listOf(
             "Scans pages and receipts with the camera, or from a picture in your gallery",
@@ -761,6 +769,7 @@ private val libraries = listOf(
     Library("AndroidX Lifecycle and ViewModel", "Google (AndroidX)", "2.11.0"),
     Library("AndroidX Room and SQLite", "Google (AndroidX)", "2.8.5"),
     Library("AndroidX DataStore", "Google (AndroidX)", "1.3.0"),
+    Library("AndroidX ExifInterface", "Google (AndroidX)", "1.0.0"),
     Library("AndroidX SavedState, Emoji2, Window and other AndroidX support libraries", "Google (AndroidX)", "BOM 2026.09.00"),
     Library("Material Symbols (icons)", "Google", ""),
     Library("DataTransport", "Google", "2.3.3"),
@@ -783,7 +792,8 @@ private const val ML_KIT_TERMS = "https://developers.google.com/ml-kit/terms"
 /** Google's own libraries. They are free to use but not open source. */
 private val googleLibraries = listOf(
     Library("ML Kit Document Scanner", "ML Kit Terms of Service", "16.0.0"),
-    Library("ML Kit common", "ML Kit Terms of Service", "18.11.0"),
+    Library("ML Kit Text Recognition (Latin, on the phone)", "ML Kit Terms of Service", "16.0.1"),
+    Library("ML Kit common, vision common and image", "ML Kit Terms of Service", "18.11.0"),
     Library("Google Play services (base, basement, tasks)", "Android Software Development Kit License", "18.11.1"),
 )
 

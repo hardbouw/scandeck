@@ -31,6 +31,7 @@ import za.co.hbit.scandeck.library.ScanFiles
 import za.co.hbit.scandeck.library.ScanRepository
 import za.co.hbit.scandeck.library.ScanStatus
 import za.co.hbit.scandeck.library.ScanStyle
+import za.co.hbit.scandeck.ocr.TextReader
 import za.co.hbit.scandeck.settings.SaveWhat
 
 /**
@@ -52,7 +53,7 @@ class ScanPipelineTest {
         work.mkdirs()
         database = Room.inMemoryDatabaseBuilder(context, ScanDatabase::class.java).build()
         files = ScanFiles(File(work, "scans").apply { mkdirs() })
-        repository = ScanRepository(database.scans(), files, resolver)
+        repository = ScanRepository(database, files, resolver, TextReader(context))
         runBlocking { repository.recover() }
     }
 
@@ -119,7 +120,7 @@ class ScanPipelineTest {
 
         val seen = mutableListOf<Int>()
         val start = System.currentTimeMillis()
-        repository.prepare(scan) { seen += it }
+        repository.prepare(scan, onPage = { seen += it })
         Log.i("ScanDeckTest", "Cleaned 20 pages in ${System.currentTimeMillis() - start} ms")
 
         assertEquals((1..20).toList(), seen)
@@ -142,7 +143,7 @@ class ScanPipelineTest {
         var reachedSecond = false
         val job = launch {
             try {
-                repository.prepare(scan) { if (it == 2) reachedSecond = true }
+                repository.prepare(scan, onPage = { if (it == 2) reachedSecond = true })
             } catch (e: CancellationException) {
                 throw e
             }
@@ -197,7 +198,7 @@ class ScanPipelineTest {
     fun pagesLeftByAKillComeBackAsADraft() = runBlocking {
         val dir = files.dir("left-over").apply { mkdirs() }
         picture("k", 600, 800).path!!.let { File(it).copyTo(File(dir, "orig-01.jpg")) }
-        val again = ScanRepository(database.scans(), files, resolver)
+        val again = ScanRepository(database, files, resolver, TextReader(context))
         again.recover()
         val scan = again.get("left-over")!!
         assertEquals(ScanStatus.DRAFT, scan.status)

@@ -46,6 +46,10 @@ fun ScanDeckRoot(viewModel: MainViewModel) {
     var viewing by rememberSaveable { mutableStateOf<String?>(null) }
     var showSettings by rememberSaveable { mutableStateOf(false) }
     var showAbout by rememberSaveable { mutableStateOf(false) }
+    val warranties by viewModel.warranties.collectAsStateWithLifecycle()
+    var tab by rememberSaveable { mutableStateOf(LibraryTab.SCANS) }
+    /** The warranty being edited: its id, or NEW_WARRANTY plus the slip it starts from. */
+    var warrantyEdit by rememberSaveable { mutableStateOf<String?>(null) }
 
     // Registered whatever is on screen, so a result still arrives after the app was killed.
     val scanner = rememberLauncherForActivityResult(ActivityResultContracts.StartIntentSenderForResult()) { result ->
@@ -71,6 +75,9 @@ fun ScanDeckRoot(viewModel: MainViewModel) {
     CompositionLocalProvider(LocalSnackbar provides snackbar) {
         LibraryScreen(
             scans = scans,
+            warranties = warranties,
+            tab = tab,
+            onTab = { tab = it },
             files = viewModel.repository.files,
             installing = viewModel.installing,
             scanEnabled = !viewModel.openingScanner && !viewModel.importing,
@@ -84,6 +91,8 @@ fun ScanDeckRoot(viewModel: MainViewModel) {
                 }
             },
             onOpen = { viewing = it.id },
+            onOpenWarranty = { warrantyEdit = it.id },
+            onAddWarranty = { warrantyEdit = NEW_WARRANTY },
             onSettings = { showSettings = true },
         )
 
@@ -92,8 +101,31 @@ fun ScanDeckRoot(viewModel: MainViewModel) {
         if (draft != null) {
             key(draft.id) { ReviewModal(draft, viewModel) }
         } else {
+            // Whichever of these two opened last is on top.
+            warrantyEdit?.let { edit ->
+                val existing = warranties?.firstOrNull { it.id == edit }
+                val fromSlip = edit.removePrefix(NEW_WARRANTY).takeIf { edit.startsWith(NEW_WARRANTY) && it.isNotEmpty() }
+                    ?.let { id -> scans?.firstOrNull { it.id == id } }
+                if (existing != null || edit.startsWith(NEW_WARRANTY)) {
+                    key(edit) {
+                        WarrantyModal(
+                            existing, fromSlip, scans.orEmpty(), viewModel,
+                            onOpenSlip = { viewing = it },
+                            onClose = { warrantyEdit = null },
+                        )
+                    }
+                }
+            }
             scans?.firstOrNull { it.id == viewing }?.let { scan ->
-                key(scan.id) { ViewModal(scan, viewModel, onClose = { viewing = null }) }
+                key(scan.id) {
+                    ViewModal(
+                        scan, viewModel,
+                        linked = warranties.orEmpty().filter { it.slipId == scan.id },
+                        onAddWarranty = { warrantyEdit = NEW_WARRANTY + scan.id },
+                        onOpenWarranty = { warrantyEdit = it },
+                        onClose = { viewing = null },
+                    )
+                }
             }
         }
         if (showSettings) {
@@ -103,6 +135,8 @@ fun ScanDeckRoot(viewModel: MainViewModel) {
         if (viewModel.importing) Busy(stringResource(R.string.importing))
     }
 }
+
+private const val NEW_WARRANTY = "new:"
 
 @Composable
 private fun Busy(text: String) {

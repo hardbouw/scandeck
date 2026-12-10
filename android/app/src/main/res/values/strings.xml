@@ -88,4 +88,67 @@
     <string name="language_english" translatable="false">English</string>
     <string name="language_afrikaans" translatable="false">Afrikaans</string>
     <string name="about">About</string>
+    <!-- Long slips in sections -->
+    <string name="join_pages">Join into one long slip</string>
+    <string name="join_pages_help">For a slip too long for one photo: scan it top to bottom in sections, each with the slip\'s edges in view and overlapping the last by about a quarter.</string>
+    <string name="joining">Joining the sections…</string>
+    <string name="join_seams_missed">%1$d of %2$d joins could not be lined up, so those sections are one under the other in full. Scan again with more overlap to join them.</string>
+    <string name="join_failed">Could not join the sections. They are kept as separate pages.</string>
+
+    <!-- Slips archive -->
+    <string name="tab_scans">Scans</string>
+    <string name="tab_slips">Slips</string>
+    <string name="tab_warranties">Warranties</string>
+    <string name="keep_in_archive">Keep in slips archive</string>
+    <string name="keep_in_archive_help">Its text is read on the phone, so you can find it by shop, item or amount.</string>
+    <string name="search_slips">Search slips: shop, item, amount</string>
+    <string name="archive_empty">No slips in the archive yet. Open a scan and turn on Keep in slips archive.</string>
+    <string name="reading_text">Reading the text…</string>
+    <string name="text_not_read">The text has not been read yet.</string>
+    <string name="read_text">Read text</string>
+    <string name="no_text_found">No text was found on this slip.</string>
+    <string name="show_slip_text">Show the text</string>
+    <string name="hide_slip_text">Hide the text</string>
+    <string name="read_text_failed">Could not read the text on the slip.</string>
+
+    <!-- Warranties -->
+    <string name="warranties">Warranties</string>
+    <string name="add_warranty">Add warranty</string>
+    <string name="new_warranty">New warranty</string>
+    <string name="warranty">Warranty</string>
+    <string name="warranty_item">What was bought</string>
+    <string name="warranty_store">Shop</string>
+    <string name="warranty_bought">Bought on</string>
+    <string name="warranty_months">Warranty (months)</string>
+    <string name="warranty_notes">Notes (serial number, claim details)</string>
+    <string name="warranty_slip">Slip</string>
+    <string name="warranty_ends">Ends %1$s</string>
+    <string name="warranty_ended">Ended %1$s</string>
+    <plurals name="days_left">
+        <item quantity="one">%d day left</item>
+        <item quantity="other">%d days left</item>
+    </plurals>
+    <plurals name="months">
+        <item quantity="one">%d month</item>
+        <item quantity="other">%d months</item>
+    </plurals>
+    <plurals name="years">
+        <item quantity="one">%d year</item>
+        <item quantity="other">%d years</item>
+    </plurals>
+    <string name="change">Change</string>
+    <string name="ok">OK</string>
+    <string name="open_slip">Open slip</string>
+    <string name="remove_slip">Remove slip</string>
+    <string name="choose_slip">Choose a slip</string>
+    <string name="no_slip_help">Optional: link a slip from the archive as proof of purchase.</string>
+    <string name="search_warranties">Search warranties</string>
+    <string name="warranties_empty">No warranties yet. Tap Add warranty, or open a scanned slip and add one from there.</string>
+    <string name="warranty_save_failed">Could not save the warranty.</string>
+    <string name="delete_warranty_question">Delete this warranty?</string>
+    <string name="delete_warranty_explanation">Only the warranty is deleted. Its slip stays in the archive.</string>
+    <plurals name="delete_unlinks_warranties">
+        <item quantity="one">%d warranty uses this slip. It keeps its details but loses the slip.</item>
+        <item quantity="other">%d warranties use this slip. They keep their details but lose the slip.</item>
+    </plurals>
 </resources>

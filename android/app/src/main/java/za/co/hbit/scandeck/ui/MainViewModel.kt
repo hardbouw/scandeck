@@ -25,7 +25,9 @@ import za.co.hbit.scandeck.ScanDeckApp
 import za.co.hbit.scandeck.export.ExportResult
 import za.co.hbit.scandeck.export.Sharer
 import za.co.hbit.scandeck.library.Scan
+import za.co.hbit.scandeck.library.ScanStatus
 import za.co.hbit.scandeck.library.ScanStyle
+import za.co.hbit.scandeck.library.Warranty
 import za.co.hbit.scandeck.scan.ScannerEvent
 import za.co.hbit.scandeck.settings.SaveWhat
 import za.co.hbit.scandeck.settings.Settings
@@ -47,7 +49,8 @@ data class UiMessage(val parts: List<Part>) {
 private fun line(@StringRes res: Int, vararg args: Any) = Part(res, null, args.toList())
 private fun plural(@PluralsRes res: Int, count: Int) = Part(res, count, listOf(count))
 
-data class Cleaning(val id: String, val page: Int, val total: Int)
+/** Work on a scan's pages: joining its sections ([joining]), or cleaning page [page] of [total]. */
+data class Cleaning(val id: String, val page: Int, val total: Int, val joining: Boolean = false)
 
 /** Shown above the Scan button while the scanner module downloads. */
 data class Installing(val percent: Int?)
@@ -73,6 +76,18 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
     var cleaning by mutableStateOf<Cleaning?>(null)
         private set
     private var cleaningJob: Job? = null
+
+    val warranties: StateFlow<List<Warranty>?> = repository.warranties.stateIn(viewModelScope, SharingStarted.Eagerly, null)
+    /** The scan whose text is being read, if any. */
+    var readingText by mutableStateOf<String?>(null)
+        private set
+    private var readJob: Job? = null
+    /** Scan, joining and style already tried this session: a failure is not retried in a loop. */
+    private val textTried = mutableSetOf<String>()
+
+    init {
+        viewModelScope.launch { scans.collect { startReadingText(it.orEmpty()) } }
+    }
 
     fun message(@StringRes res: Int, vararg args: Any) {
         messages.trySend(UiMessage(listOf(line(res, *args))))
@@ -141,21 +156,47 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         if (repository.isReady(scan)) return
         if (cleaningJob?.isActive == true && cleaning?.id == scan.id) return
         cleaningJob?.cancel()
-        cleaning = Cleaning(scan.id, 1, scan.pageCount)
+        val total = scan.shownPageCount()
+        cleaning = Cleaning(scan.id, 1, total, joining = scan.joined)
         cleaningJob = viewModelScope.launch {
+            var joining = false
             try {
-                repository.prepare(scan) { page -> cleaning = Cleaning(scan.id, page, scan.pageCount) }
+                repository.prepare(
+                    scan,
+                    onJoining = { joining = true; cleaning = Cleaning(scan.id, 1, total, joining = true) },
+                    onJoined = { plan ->
+                        joining = false
+                        val missed = plan.seams.count { !it }
+                        if (missed > 0) message(R.string.join_seams_missed, missed, plan.seams.size)
+                    },
+                    onPage = { page -> cleaning = Cleaning(scan.id, page, total) },
+                )
                 cleaning = null
             } catch (e: CancellationException) {
                 throw e
             } catch (e: Throwable) {
                 // Includes running out of memory: the originals are untouched.
-                Log.e(TAG, "Cleaning failed", e)
+                Log.e(TAG, if (joining) "Joining failed" else "Cleaning failed", e)
                 cleaning = null
-                repository.setStyle(scan.id, ScanStyle.DOCUMENT)
-                message(R.string.clean_failed)
+                if (joining) {
+                    repository.setJoined(scan.id, false)
+                    message(R.string.join_failed)
+                } else {
+                    repository.setStyle(scan.id, ScanStyle.DOCUMENT)
+                    message(R.string.clean_failed)
+                }
             }
         }
+    }
+
+    /** Cancelling a join shows the sections apart again; cancelling cleaning goes back to Document. */
+    fun cancelPreparing(scan: Scan) {
+        if (cleaning?.id == scan.id && cleaning?.joining == true) setJoined(scan, false) else cancelCleaning(scan)
+    }
+
+    fun setJoined(scan: Scan, joined: Boolean) {
+        stopCleaning(scan.id)
+        viewModelScope.launch { repository.setJoined(scan.id, joined) }
     }
 
     private fun stopCleaning(id: String) {
@@ -171,6 +212,69 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
 
     /** Cancelling goes back to the Document style, which needs no work. */
     fun cancelCleaning(scan: Scan) = setStyle(scan, ScanStyle.DOCUMENT)
+
+    // ── The slips archive ───────────────────────────────────────────────────────
+
+    fun setArchived(scan: Scan, archived: Boolean) {
+        viewModelScope.launch { repository.setArchived(scan.id, archived) }
+    }
+
+    /** Reads the text of archived, saved scans, one at a time, in the background. */
+    private fun startReadingText(scans: List<Scan>) {
+        if (readJob?.isActive == true) return
+        val next = scans.firstOrNull {
+            it.archived && it.ocrText == null && it.status == ScanStatus.SAVED && key(it) !in textTried
+        } ?: return
+        textTried += key(next)
+        readingText = next.id
+        readJob = viewModelScope.launch {
+            try {
+                repository.readText(next)
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: Throwable) {
+                Log.e(TAG, "Could not read the text", e)
+                message(R.string.read_text_failed)
+            } finally {
+                readingText = null
+            }
+            // This job is done: let the next one start.
+            readJob = null
+            startReadingText(this@MainViewModel.scans.value.orEmpty())
+        }
+    }
+
+    private fun key(scan: Scan) = "${scan.id}/${scan.joined}/${scan.style}"
+
+    /** Tries again to read a scan whose text could not be read. */
+    fun readTextAgain(scan: Scan) {
+        textTried -= key(scan)
+        startReadingText(scans.value.orEmpty())
+    }
+
+    // ── Warranties ──────────────────────────────────────────────────────────────
+
+    fun saveWarranty(warranty: Warranty) {
+        app.scope.launch {
+            try {
+                repository.saveWarranty(warranty)
+            } catch (e: Exception) {
+                Log.e(TAG, "Could not save the warranty", e)
+                message(R.string.warranty_save_failed)
+            }
+        }
+    }
+
+    fun deleteWarranty(id: String) {
+        app.scope.launch {
+            try {
+                repository.deleteWarranty(id)
+            } catch (e: Exception) {
+                Log.e(TAG, "Could not delete the warranty", e)
+                message(R.string.delete_failed)
+            }
+        }
+    }
 
     // ── The library ─────────────────────────────────────────────────────────────
 

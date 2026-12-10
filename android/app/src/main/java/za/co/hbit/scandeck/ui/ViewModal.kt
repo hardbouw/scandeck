@@ -30,11 +30,19 @@ import androidx.compose.ui.unit.dp
 import za.co.hbit.scandeck.R
 import za.co.hbit.scandeck.library.Scan
 import za.co.hbit.scandeck.library.ScanStyle
+import za.co.hbit.scandeck.library.Warranty
 
 /** A saved scan: its pages and everything that can be done with it. */
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-fun ViewModal(scan: Scan, viewModel: MainViewModel, onClose: () -> Unit) {
+fun ViewModal(
+    scan: Scan,
+    viewModel: MainViewModel,
+    linked: List<Warranty>,
+    onAddWarranty: () -> Unit,
+    onOpenWarranty: (String) -> Unit,
+    onClose: () -> Unit,
+) {
     val context = LocalContext.current
     var page by rememberSaveable(scan.id) { mutableIntStateOf(0) }
     var askDelete by rememberSaveable(scan.id) { mutableStateOf(false) }
@@ -45,28 +53,29 @@ fun ViewModal(scan: Scan, viewModel: MainViewModel, onClose: () -> Unit) {
         val repository = viewModel.repository
         val cleaning = viewModel.cleaning?.takeIf { it.id == scan.id }
         val ready = remember(scan, cleaning) { repository.isReady(scan) }
-        LaunchedEffect(scan.id, scan.style) { viewModel.ensureReady(scan) }
+        LaunchedEffect(scan.id, scan.style, scan.joined) { viewModel.ensureReady(scan) }
 
         Column(Modifier.fillMaxSize()) {
             ModalHeader(
                 title = scan.fileName(),
                 onClose = onClose,
                 subtitle = formatDate(scan.createdAt) + " · " +
-                    pluralStringResource(R.plurals.page_count, scan.pageCount, scan.pageCount),
+                    pluralStringResource(R.plurals.page_count, scan.shownPageCount(), scan.shownPageCount()),
             )
             PreviewAndControls(
                 preview = { modifier ->
-                    val receipt = scan.style == ScanStyle.RECEIPT
-                    val shown = if (!receipt || ready) repository.pages(scan)
-                    else List(scan.pageCount) { repository.files.original(scan.id, it) }
+                    val shown = previewPages(repository, scan, ready, before = false)
                     PageViewer(shown, page, { page = it }, modifier) {
-                        if (receipt && !ready) CleaningOverlay(cleaning) { viewModel.cancelCleaning(scan) }
+                        if (!ready) CleaningOverlay(cleaning) { viewModel.cancelPreparing(scan) }
                     }
                 },
                 controls = { modifier ->
                     Column(modifier.padding(horizontal = 16.dp, vertical = 8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                         // Changing the style cleans from the kept originals. Earlier exports stay as they are.
                         StyleSelector(scan.style, { viewModel.setStyle(scan, it) }, enabled = !saving)
+                        SlipOptions(scan, viewModel, enabled = !saving)
+                        SlipText(scan, viewModel)
+                        WarrantiesOfSlip(linked, onOpenWarranty)
                         if (saving) {
                             Text(stringResource(R.string.saving))
                             LinearProgressIndicator(Modifier.fillMaxWidth())
@@ -81,6 +90,9 @@ fun ViewModal(scan: Scan, viewModel: MainViewModel, onClose: () -> Unit) {
                             }
                             OutlinedButton(onClick = { viewModel.save(scan.id) }, enabled = enabled) {
                                 Text(stringResource(R.string.save_again))
+                            }
+                            OutlinedButton(onClick = onAddWarranty, enabled = !saving) {
+                                Text(stringResource(R.string.add_warranty))
                             }
                             OutlinedButton(onClick = { newName = scan.fileName() }, enabled = !saving) {
                                 Text(stringResource(R.string.rename))
@@ -110,7 +122,8 @@ fun ViewModal(scan: Scan, viewModel: MainViewModel, onClose: () -> Unit) {
         if (askDelete) {
             ConfirmDialog(
                 title = stringResource(R.string.delete_question),
-                text = scan.fileName() + "\n\n" + stringResource(R.string.delete_explanation),
+                text = scan.fileName() + "\n\n" + stringResource(R.string.delete_explanation) +
+                    if (linked.isEmpty()) "" else "\n\n" + pluralStringResource(R.plurals.delete_unlinks_warranties, linked.size, linked.size),
                 confirm = stringResource(R.string.delete),
                 dismiss = stringResource(R.string.cancel),
                 onConfirm = { askDelete = false; onClose(); viewModel.delete(scan.id) },
