@@ -75,7 +75,10 @@ fun ScanDeckRoot(viewModel: MainViewModel) {
             installing = viewModel.installing,
             scanEnabled = !viewModel.openingScanner && !viewModel.importing,
             onScan = {
-                if (activity != null) {
+                // One download at a time: a second tap only says it is still coming.
+                if (viewModel.installing != null) {
+                    viewModel.message(R.string.scanner_installing)
+                } else if (activity != null) {
                     viewModel.openingScanner = true
                     DocumentScanner.open(activity, viewModel::onScannerEvent)
                 }

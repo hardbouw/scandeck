@@ -96,6 +96,12 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
                 openingScanner = false
                 message(R.string.scanner_ready)
             }
+            is ScannerEvent.InstallFailed -> {
+                installing = null
+                openingScanner = false
+                if (event.code != null && event.code != 0) message(R.string.scanner_install_failed_code, event.code)
+                else message(R.string.scanner_install_failed)
+            }
             is ScannerEvent.Failed -> {
                 installing = null
                 openingScanner = false

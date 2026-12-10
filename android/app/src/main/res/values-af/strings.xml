@@ -73,6 +73,8 @@
     <string name="scanner_ready">Die skandeerder is gereed. Tik Skandeer.</string>
     <string name="scanner_failed">Die skandeerder kon nie begin nie.</string>
     <string name="scanner_failed_code">Die skandeerder kon nie begin nie (fout %1$d).</string>
+    <string name="scanner_install_failed">Google Play-dienste kon nie die skandeerder aflaai nie. Maak seker die foon is aanlyn en tik dan weer op Skandeer.</string>
+    <string name="scanner_install_failed_code">Google Play-dienste kon nie die skandeerder aflaai nie (fout %1$d). Maak seker die foon is aanlyn en tik dan weer op Skandeer.</string>
 
     <string name="default_style">Verstekstyl</string>
     <string name="save_puts">Stoor plaas op die foon</string>

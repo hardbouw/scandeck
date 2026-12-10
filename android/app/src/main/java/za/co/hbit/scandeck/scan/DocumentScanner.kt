@@ -23,6 +23,8 @@ sealed interface ScannerEvent {
     data object Installed : ScannerEvent
     /** [stillInstalling] when the failure only means "not here yet". */
     data class Failed(val stillInstalling: Boolean, val code: Int?) : ScannerEvent
+    /** Play services could not download the scanner; tapping Scan again retries. */
+    data class InstallFailed(val code: Int?) : ScannerEvent
 }
 
 data class ScannedPages(val pages: List<Uri>, val pdf: Uri?)
@@ -41,7 +43,8 @@ object DocumentScanner {
     /** Asks Play services for the scanner module first if the phone doesn't have it yet. */
     fun open(activity: Activity, onEvent: (ScannerEvent) -> Unit) {
         val scanner = GmsDocumentScanning.getClient(options)
-        val modules = ModuleInstall.getClient(activity)
+        // The application context: the install can outlive this activity (rotation).
+        val modules = ModuleInstall.getClient(activity.applicationContext)
         fun start() {
             scanner.getStartScanIntent(activity)
                 .addOnSuccessListener { onEvent(ScannerEvent.Ready(it)) }
@@ -67,7 +70,8 @@ object DocumentScanner {
                             }
                             InstallState.STATE_FAILED, InstallState.STATE_CANCELED -> {
                                 modules.unregisterListener(this)
-                                onEvent(ScannerEvent.Failed(stillInstalling = false, code = update.errorCode))
+                                Log.w(TAG, "Scanner module install ended: state ${update.installState}, error ${update.errorCode}")
+                                onEvent(ScannerEvent.InstallFailed(update.errorCode))
                             }
                             else -> {
                                 val progress = update.progressInfo
@@ -83,7 +87,8 @@ object DocumentScanner {
                     .addOnSuccessListener { if (it.areModulesAlreadyInstalled()) onEvent(ScannerEvent.Installed) }
                     .addOnFailureListener {
                         Log.e(TAG, "Scanner module install failed", it)
-                        onEvent(ScannerEvent.Failed(stillInstalling = false, code = null))
+                        modules.unregisterListener(listener)
+                        onEvent(ScannerEvent.InstallFailed(null))
                     }
             }
             // Can't tell: let the scanner itself say what is wrong.

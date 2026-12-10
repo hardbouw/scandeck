@@ -75,6 +75,8 @@
     <string name="scanner_ready">The scanner is ready. Tap Scan.</string>
     <string name="scanner_failed">The scanner could not start.</string>
     <string name="scanner_failed_code">The scanner could not start (error %1$d).</string>
+    <string name="scanner_install_failed">Google Play services could not download the scanner. Check that the phone is online, then tap Scan again.</string>
+    <string name="scanner_install_failed_code">Google Play services could not download the scanner (error %1$d). Check that the phone is online, then tap Scan again.</string>
 
     <string name="default_style">Default style</string>
     <string name="save_puts">Save puts on the phone</string>

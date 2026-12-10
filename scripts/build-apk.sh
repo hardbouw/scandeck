@@ -50,12 +50,18 @@ cp "$APK" "$OUT"
 echo "Built $OUT (version code ${SCANDECK_VERSION_CODE:-?})"
 
 if [[ "${1:-}" == "--install" ]]; then
-  ADB=("$SDK/platform-tools/adb")
-  # DroidDeck runs its own adb server (port 5038) and holds the USB interface while open.
+  # A phone, not an emulator: other projects' emulators are often running too.
+  # DroidDeck runs its own adb server (port 5038); a phone paired over Wi-Fi may only show up there.
   DROIDDECK_ADB="$ROOT/../DroidDeck/vendor/platform-tools/adb"
-  if ! "${ADB[@]}" devices | sed 1d | grep -qw device && [[ -x "$DROIDDECK_ADB" ]] && pgrep -if droiddeck >/dev/null; then
+  phone() { "$@" devices | sed 1d | awk '$2 == "device" && $1 !~ /^emulator-/ {print $1; exit}'; }
+  ADB=("$SDK/platform-tools/adb")
+  SERIAL="${ANDROID_SERIAL:-$(phone "${ADB[@]}")}"
+  if [[ -z "$SERIAL" && -x "$DROIDDECK_ADB" ]]; then
     ADB=("$DROIDDECK_ADB" -P 5038)
+    SERIAL="$(phone "${ADB[@]}")"
   fi
+  [[ -n "$SERIAL" ]] || { echo "No phone found. Plug it in (or open DroidDeck), or set ANDROID_SERIAL." >&2; exit 1; }
+  echo "Installing on $SERIAL"
   # `--user current` keeps Samsung's Dual Messenger profile from getting a second copy.
-  "${ADB[@]}" install -r --user current "$OUT"
+  "${ADB[@]}" -s "$SERIAL" install -r --user current "$OUT"
 fi
