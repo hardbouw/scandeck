@@ -21,6 +21,11 @@ ScanDeck scans pages and shop slips with the camera or from a picture, straighte
 - **Settings:** default style, what Save puts on the phone, language (system, English or Afrikaans).
 - **Privacy:** no permissions at all. `INTERNET` and `ACCESS_NETWORK_STATE` are removed in the manifest and there is no CAMERA or storage permission (the scanner is Play services' own screen; saving goes through MediaStore).
 
+## Screenshots
+<img src="docs/readme-images/01-review.png" alt="Reviewing a scanned receipt before saving" width="270"> <img src="docs/readme-images/02-slips.png" alt="The slips archive" width="270">
+
+The receipt is a made-up example.
+
 ## Project structure
 ```
 scandeck/
