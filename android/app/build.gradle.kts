@@ -34,7 +34,7 @@ android {
         minSdk = 29
         targetSdk = 37
         versionCode = scandeckVersionCode
-        versionName = "1.1"
+        versionName = "1.1.1"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         // Every phone ScanDeck goes on is 64-bit ARM. The text reader's native code is ~10 MB per
         // ABI, so the others are left out.
