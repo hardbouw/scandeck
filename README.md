@@ -108,5 +108,8 @@ ScanDeck is a free app by Hardus Bouwer. If ScanDeck saved you a trip to the sca
   - Slips archive: the text of archived slips is read on the phone, so you can search by shop, item or amount.
   - Warranties: keep track of what you bought, when the warranty ends, and the slip that proves it.
 
+## Licence
+[MIT](LICENSE). The open-source libraries it uses keep their own licences, listed in the app's About section.
+
 ## Author
 Hardus Bouwer ([hardbouw](https://github.com/hardbouw)).
