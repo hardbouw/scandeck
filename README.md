@@ -6,9 +6,7 @@ Scan pages and receipts on your phone, keep slips searchable and track warrantie
 ScanDeck scans pages and shop slips with the camera or from a picture, straightens and crops them, and saves a PDF and pictures on the phone. It can read the text of archived slips on the device so you can search by shop, item or amount, and it keeps warranties with the slip that proves the purchase. It is a free app for anyone who keeps paper receipts and documents. English and Afrikaans.
 
 ## Download
-- [ScanDeck-1.1.apk](https://github.com/hardbouw/scandeck/releases/download/v1.1/ScanDeck-1.1.apk) (16 MB), from the [latest release](https://github.com/hardbouw/scandeck/releases/latest). Sideload it (see Deployment notes); needs Google Play services.
-
-> This repository is private: the download links need access to the repo.
+- [ScanDeck-1.1.1.apk](https://github.com/hardbouw/scandeck/releases/download/v1.1.1/ScanDeck-1.1.1.apk) (16 MB), from the [latest release](https://github.com/hardbouw/scandeck/releases/latest). Sideload it (see Deployment notes); needs Google Play services.
 
 ## Features
 - **Scanning:** uses Google's ML Kit document scanner (Play services) to find the edges, flatten and crop each page, with gallery import allowed. A picture shared from another app can also be kept as a scan (its edges are not detected).
@@ -102,9 +100,10 @@ ScanDeck is a free app by Hardus Bouwer. If ScanDeck saved you a trip to the sca
 - **Support my work:** a small gift keeps these apps free. Pay any amount with PayShap (ShapID `0723755590@fnb`), or e-mail for bank details.
 - **Get in touch:** [apps@hbit.co.za](mailto:apps@hbit.co.za) · [hbit.co.za](https://hbit.co.za). Questions, ideas or a bug? No sign-up, it goes straight to me.
 - **Built with Claude:** designed and directed by Hardus Bouwer; the code was written with Claude Code by Anthropic.
-- **More apps:** Free: Disk Scout, DroidDeck, PhotoMark, ReaderDeck, CodeDeck, ScanDeck, SpeedDeck, Image Preparer, WatchDesk. For businesses: ServiceDeck, Toolify, MailDeck.
+- **More apps:** Free: [Disk Scout](https://github.com/hardbouw/diskscout), [DroidDeck](https://github.com/hardbouw/droiddeck), [Photo Measure](https://github.com/hardbouw/photo-measure), [ImagePrinter](https://github.com/hardbouw/ImagePrinter), [PhotoMark](https://github.com/hardbouw/photomark), [ReaderDeck](https://github.com/hardbouw/readerdeck), [Sonoff Dashboard](https://github.com/hardbouw/sonoff-dashboard), [ScanDeck](https://github.com/hardbouw/scandeck), [CodeDeck](https://github.com/hardbouw/codedeck), [SpeedDeck](https://github.com/hardbouw/speeddeck), [Keyboard Cleaner](https://github.com/hardbouw/keyboard-cleaner), WatchDesk, YoutubeDeck. For businesses: ServiceDeck, Toolify, MailDeck.
 - **Need a custom app?** [E-mail me](mailto:apps@hbit.co.za?subject=I%20need%20a%20custom%20app).
-- **Changelog:** latest version 1.1 (December 2026).
+- **Changelog:** latest version 1.1.1 (December 2026).
+  - The About page links to my other free apps and their source code on GitHub.
   - Joins a long slip scanned in overlapping sections into one picture; sections it cannot line up are kept whole.
   - Slips archive: the text of archived slips is read on the phone, so you can search by shop, item or amount.
   - Warranties: keep track of what you bought, when the warranty ends, and the slip that proves it.
